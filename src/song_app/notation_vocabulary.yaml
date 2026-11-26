@@ -1,0 +1,115 @@
+entries:
+
+  - {palette: Dynamics, name: pppp, kind: dynamics, musicxml: ['<dynamics><pppp/></dynamics>'], homr: {liebharc: [dynamic_pppp], eerovil: []}, text: [pppp], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Dynamics, name: ppp, kind: dynamics, musicxml: ['<dynamics><ppp/></dynamics>'], homr: {liebharc: [dynamic_ppp], eerovil: []}, text: [ppp], patterns: [], notes: '', lyrics_drop: true}
+  - {palette: Dynamics, name: pp, kind: dynamics, musicxml: ['<dynamics><pp/></dynamics>'], homr: {liebharc: [dynamic_pp], eerovil: []}, text: [pp], patterns: [], notes: '', lyrics_drop: true}
+  - {palette: Dynamics, name: p, kind: dynamics, musicxml: ['<dynamics><p/></dynamics>'], homr: {liebharc: [dynamic_p], eerovil: []}, text: [p], patterns: [], notes: '', lyrics_drop: true}
+  - {palette: Dynamics, name: mp, kind: dynamics, musicxml: ['<dynamics><mp/></dynamics>'], homr: {liebharc: [dynamic_mp], eerovil: []}, text: [mp], patterns: [], notes: '', lyrics_drop: true}
+  - {palette: Dynamics, name: mf, kind: dynamics, musicxml: ['<dynamics><mf/></dynamics>'], homr: {liebharc: [dynamic_mf], eerovil: []}, text: [mf], patterns: [], notes: 'RapidOCR may read mf as f.', lyrics_drop: true}
+  - {palette: Dynamics, name: f, kind: dynamics, musicxml: ['<dynamics><f/></dynamics>'], homr: {liebharc: [dynamic_f], eerovil: []}, text: [f], patterns: [], notes: '', lyrics_drop: true}
+  - {palette: Dynamics, name: ff, kind: dynamics, musicxml: ['<dynamics><ff/></dynamics>'], homr: {liebharc: [dynamic_ff], eerovil: []}, text: [ff], patterns: [], notes: '', lyrics_drop: true}
+  - {palette: Dynamics, name: fff, kind: dynamics, musicxml: ['<dynamics><fff/></dynamics>'], homr: {liebharc: [dynamic_fff], eerovil: []}, text: [fff], patterns: [], notes: '', lyrics_drop: true}
+  - {palette: Dynamics, name: fp, kind: dynamics, musicxml: ['<dynamics><fp/></dynamics>'], homr: {liebharc: [dynamic_fp], eerovil: []}, text: [fp], patterns: [], notes: '', lyrics_drop: true}
+  - {palette: Dynamics, name: pf, kind: dynamics, musicxml: ['<dynamics><pf/></dynamics>'], homr: {liebharc: [], eerovil: []}, text: [pf], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Dynamics, name: sf, kind: dynamics, musicxml: ['<dynamics><sf/></dynamics>'], homr: {liebharc: [dynamic_sf], eerovil: []}, text: [sf], patterns: [], notes: '', lyrics_drop: true}
+  - {palette: Dynamics, name: sfz, kind: dynamics, musicxml: ['<dynamics><sfz/></dynamics>'], homr: {liebharc: [dynamic_sfz], eerovil: []}, text: [sfz], patterns: [], notes: '', lyrics_drop: true}
+  - {palette: Dynamics, name: sff, kind: dynamics, musicxml: ['<dynamics><sff/></dynamics>'], homr: {liebharc: [], eerovil: []}, text: [sff], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Dynamics, name: sffz, kind: dynamics, musicxml: ['<dynamics><sffz/></dynamics>'], homr: {liebharc: [dynamic_sffz], eerovil: []}, text: [sffz], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Dynamics, name: sfp, kind: dynamics, musicxml: ['<dynamics><sfp/></dynamics>'], homr: {liebharc: [dynamic_sfp], eerovil: []}, text: [sfp], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Dynamics, name: rfz, kind: dynamics, musicxml: ['<dynamics><rfz/></dynamics>'], homr: {liebharc: [dynamic_rfz], eerovil: []}, text: [rfz], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Dynamics, name: rf, kind: dynamics, musicxml: ['<dynamics><rf/></dynamics>'], homr: {liebharc: [dynamic_rf], eerovil: []}, text: [rf], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Dynamics, name: fz, kind: dynamics, musicxml: ['<dynamics><fz/></dynamics>'], homr: {liebharc: [dynamic_fz], eerovil: []}, text: [fz], patterns: [], notes: '', lyrics_drop: false}
+
+  - {palette: Dynamics, name: Crescendo hairpin, kind: dynamics, musicxml: ['<wedge type="crescendo"/>', '<wedge type="stop"/>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: 'A shape; neither side reads it yet.', lyrics_drop: false}
+  - {palette: Dynamics, name: Diminuendo hairpin, kind: dynamics, musicxml: ['<wedge type="diminuendo"/>', '<wedge type="stop"/>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: 'A shape; neither side reads it yet.', lyrics_drop: false}
+  - {palette: Dynamics, name: Crescendo line, kind: dynamics, musicxml: ['<words>cresc.</words>', '<dashes type="start"/>'], homr: {liebharc: [], eerovil: []}, text: [cresc.], patterns: [], notes: '', lyrics_drop: true}
+  - {palette: Dynamics, name: Diminuendo line, kind: dynamics, musicxml: ['<words>dim.</words>', '<dashes type="start"/>'], homr: {liebharc: [], eerovil: []}, text: [dim., decresc.], patterns: [], notes: '', lyrics_drop: true}
+
+  - {palette: Lines, name: Slur, kind: slurs, musicxml: ['<slur type="start"/>', '<slur type="stop"/>'], homr: {liebharc: [slurStart, slurStop, slurStart_slurStop, beamStart_slurStart, beamStart_slurStop, beamStart_slurStart_slurStop, beamContinue_slurStart, beamContinue_slurStop, beamContinue_slurStart_slurStop, beamStop_slurStart, beamStop_slurStop, beamStop_slurStart_slurStop], eerovil: [slurStart, slurStop, slurStart_slurStop]}, text: [], patterns: [], notes: 'liebharc carries a slur with a beam in one token; match by its slurStart or slurStop part. A slur in the score, dashed or not, takes a slot away from every verse on the Lyrics page. A dashed slur in the print may join notes in some verses only; it goes to the director, and a verse-dependent slur is left out of the score.', lyrics_drop: false}
+  - {palette: Toolbar, name: Tie, kind: ties, musicxml: ['<tie type="start"/>', '<tied type="start"/>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: 'Neither fork has a tie token; a tie is read in the slur branch.', lyrics_drop: false}
+
+  - {palette: 'Repeats & jumps', name: Start repeat, kind: repeats, musicxml: ['<repeat direction="forward"/>'], homr: {liebharc: [repeatStart], eerovil: [repeatStart]}, text: [], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: 'Repeats & jumps', name: End repeat, kind: repeats, musicxml: ['<repeat direction="backward"/>'], homr: {liebharc: [repeatEnd], eerovil: [repeatEnd]}, text: [], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: 'Repeats & jumps', name: End-start repeat, kind: repeats, musicxml: ['<repeat direction="backward"/>', '<repeat direction="forward"/>'], homr: {liebharc: [repeatEndStart], eerovil: [repeatEndStart]}, text: [], patterns: [], notes: '', lyrics_drop: false}
+
+  - {palette: 'Repeats & jumps', name: Prima volta, kind: voltas, musicxml: ['<ending number="1" type="start"/>', '<ending number="1" type="stop"/>'], homr: {liebharc: [voltaStart, voltaStop], eerovil: [voltaStart, voltaStop]}, text: [], patterns: [{regex: '1\.', examples: ['1.']}], notes: 'The sung track''s nth pass through a bar sings verse n if the bar has one, else verse 1 (src/sing_song/unroll.py). An ending printed in words ("Last time") is played once, so it takes verse 1.', lyrics_drop: false}
+  - {palette: 'Repeats & jumps', name: Seconda volta, kind: voltas, musicxml: ['<ending number="2" type="start"/>', '<ending number="2" type="stop"/>'], homr: {liebharc: [voltaStart, voltaStop], eerovil: [voltaStart, voltaStop]}, text: [], patterns: [{regex: '2\.', examples: ['2.']}], notes: '', lyrics_drop: false}
+  - {palette: 'Repeats & jumps', name: Seconda volta open, kind: voltas, musicxml: ['<ending number="2" type="start"/>', '<ending number="2" type="discontinue"/>'], homr: {liebharc: [voltaStart, voltaDiscontinue], eerovil: [voltaStart, voltaDiscontinue]}, text: [], patterns: [{regex: '2\.', examples: ['2.']}], notes: '', lyrics_drop: false}
+  - {palette: 'Repeats & jumps', name: Terza volta, kind: voltas, musicxml: ['<ending number="3" type="start"/>', '<ending number="3" type="stop"/>'], homr: {liebharc: [voltaStart, voltaStop], eerovil: [voltaStart, voltaStop]}, text: [], patterns: [{regex: '3\.', examples: ['3.']}], notes: '', lyrics_drop: false}
+
+  - {palette: 'Repeats & jumps', name: D.C., kind: jumps, musicxml: ['<words>D.C.</words>', '<sound dacapo="yes"/>'], homr: {liebharc: [], eerovil: []}, text: [D.C.], patterns: [], notes: 'Jumps arrive in MuseScore 4 as staff text, not as jumps.', lyrics_drop: true}
+  - {palette: 'Repeats & jumps', name: D.C. al Fine, kind: jumps, musicxml: ['<words>D.C. al Fine</words>', '<sound dacapo="yes"/>'], homr: {liebharc: [], eerovil: []}, text: [D.C. al Fine], patterns: [], notes: 'From the start to Fine.', lyrics_drop: false}
+  - {palette: 'Repeats & jumps', name: D.C. al Coda, kind: jumps, musicxml: ['<words>D.C. al Coda</words>', '<sound dacapo="yes"/>'], homr: {liebharc: [], eerovil: []}, text: [D.C. al Coda], patterns: [], notes: 'From the start, leaving at To Coda for the coda.', lyrics_drop: false}
+  - {palette: 'Repeats & jumps', name: D.S., kind: jumps, musicxml: ['<words>D.S.</words>', '<sound dalsegno="segno"/>'], homr: {liebharc: [], eerovil: []}, text: [D.S.], patterns: [], notes: 'Jumps arrive in MuseScore 4 as staff text, not as jumps.', lyrics_drop: true}
+  - {palette: 'Repeats & jumps', name: D.S. al Fine, kind: jumps, musicxml: ['<words>D.S. al Fine</words>', '<sound dalsegno="segno"/>'], homr: {liebharc: [], eerovil: []}, text: [D.S. al Fine], patterns: [], notes: 'From the segno to Fine.', lyrics_drop: false}
+  - {palette: 'Repeats & jumps', name: D.S. al Coda, kind: jumps, musicxml: ['<words>D.S. al Coda</words>', '<sound dalsegno="segno"/>'], homr: {liebharc: [], eerovil: []}, text: [D.S. al Coda], patterns: [], notes: 'From "segno" to "coda", leaving at "codab" (the To Coda marker).', lyrics_drop: false}
+
+  - {palette: 'Repeats & jumps', name: Segno, kind: markers, musicxml: ['<segno/>', '<sound segno="segno"/>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: 'A sign, not text; neither side reads it yet. Arrives in MuseScore 4 as staff text.', lyrics_drop: false}
+  - {palette: 'Repeats & jumps', name: Coda, kind: markers, musicxml: ['<coda/>', '<sound coda="coda"/>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: 'A sign, not text; neither side reads it yet. Arrives in MuseScore 4 as staff text.', lyrics_drop: false}
+  - {palette: 'Repeats & jumps', name: Fine, kind: markers, musicxml: ['<words>Fine</words>', '<sound fine="yes"/>'], homr: {liebharc: [], eerovil: []}, text: [Fine], patterns: [], notes: 'Arrives in MuseScore 4 as staff text.', lyrics_drop: false}
+  - {palette: 'Repeats & jumps', name: To Coda, kind: markers, musicxml: ['<words>To Coda</words>', '<sound tocoda="coda"/>'], homr: {liebharc: [], eerovil: []}, text: [To Coda], patterns: [], notes: 'Arrives in MuseScore 4 as staff text.', lyrics_drop: false}
+
+  - {palette: 'Breaths & pauses', name: Fermata, kind: breaths and pauses, musicxml: ['<fermata/>'], homr: {liebharc: [fermata], eerovil: [fermata]}, text: [], patterns: [], notes: 'An articulation token, often joined with others by _ (accent_fermata); match by its fermata part.', lyrics_drop: false}
+  - {palette: 'Breaths & pauses', name: Breath mark, kind: breaths and pauses, musicxml: ['<breath-mark/>'], homr: {liebharc: [breathMark], eerovil: [breathMark]}, text: [], patterns: [], notes: 'An articulation token, often joined with others by _ (breathMark_fermata); match by its breathMark part.', lyrics_drop: false}
+  - {palette: 'Breaths & pauses', name: Caesura, kind: breaths and pauses, musicxml: ['<caesura/>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: 'Neither side reads it yet.', lyrics_drop: false}
+
+  - {palette: Tempo, name: Metronome mark, kind: tempo, musicxml: ['<metronome>', '<sound tempo="72"/>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [{regex: '[♩♪]\s*=\s*\d{2,3}', examples: ['♩ = 72', '♩=60']}], notes: 'The note sign may not come through the OCR.', lyrics_drop: false}
+  - {palette: Tempo, name: Grave, kind: tempo, musicxml: ['<words>Grave</words>'], homr: {liebharc: [], eerovil: []}, text: [Grave], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: Largo, kind: tempo, musicxml: ['<words>Largo</words>'], homr: {liebharc: [], eerovil: []}, text: [Largo], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: Lento, kind: tempo, musicxml: ['<words>Lento</words>'], homr: {liebharc: [], eerovil: []}, text: [Lento], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: Larghetto, kind: tempo, musicxml: ['<words>Larghetto</words>'], homr: {liebharc: [], eerovil: []}, text: [Larghetto], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: Adagio, kind: tempo, musicxml: ['<words>Adagio</words>'], homr: {liebharc: [], eerovil: []}, text: [Adagio], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: Andante, kind: tempo, musicxml: ['<words>Andante</words>'], homr: {liebharc: [], eerovil: []}, text: [Andante], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: Andantino, kind: tempo, musicxml: ['<words>Andantino</words>'], homr: {liebharc: [], eerovil: []}, text: [Andantino], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: Moderato, kind: tempo, musicxml: ['<words>Moderato</words>'], homr: {liebharc: [], eerovil: []}, text: [Moderato], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: Allegretto, kind: tempo, musicxml: ['<words>Allegretto</words>'], homr: {liebharc: [], eerovil: []}, text: [Allegretto], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: Allegro, kind: tempo, musicxml: ['<words>Allegro</words>'], homr: {liebharc: [], eerovil: []}, text: [Allegro], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: Vivace, kind: tempo, musicxml: ['<words>Vivace</words>'], homr: {liebharc: [], eerovil: []}, text: [Vivace], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: Presto, kind: tempo, musicxml: ['<words>Presto</words>'], homr: {liebharc: [], eerovil: []}, text: [Presto], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: Prestissimo, kind: tempo, musicxml: ['<words>Prestissimo</words>'], homr: {liebharc: [], eerovil: []}, text: [Prestissimo], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: accel., kind: tempo, musicxml: ['<words>accel.</words>'], homr: {liebharc: [], eerovil: []}, text: [accel.], patterns: [], notes: '', lyrics_drop: true}
+  - {palette: Tempo, name: allarg., kind: tempo, musicxml: ['<words>allarg.</words>'], homr: {liebharc: [], eerovil: []}, text: [allarg.], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: calando, kind: tempo, musicxml: ['<words>calando</words>'], homr: {liebharc: [], eerovil: []}, text: [calando], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: lentando, kind: tempo, musicxml: ['<words>lentando</words>'], homr: {liebharc: [], eerovil: []}, text: [lentando], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: morendo, kind: tempo, musicxml: ['<words>morendo</words>'], homr: {liebharc: [], eerovil: []}, text: [morendo], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: precipitando, kind: tempo, musicxml: ['<words>precipitando</words>'], homr: {liebharc: [], eerovil: []}, text: [precipitando], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: rall., kind: tempo, musicxml: ['<words>rall.</words>'], homr: {liebharc: [], eerovil: []}, text: [rall.], patterns: [], notes: '', lyrics_drop: true}
+  - {palette: Tempo, name: rit., kind: tempo, musicxml: ['<words>rit.</words>'], homr: {liebharc: [], eerovil: []}, text: [rit.], patterns: [], notes: '', lyrics_drop: true}
+  - {palette: Tempo, name: smorz., kind: tempo, musicxml: ['<words>smorz.</words>'], homr: {liebharc: [], eerovil: []}, text: [smorz.], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: sost., kind: tempo, musicxml: ['<words>sost.</words>'], homr: {liebharc: [], eerovil: []}, text: [sost.], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: string., kind: tempo, musicxml: ['<words>string.</words>'], homr: {liebharc: [], eerovil: []}, text: [string.], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Tempo, name: a tempo, kind: tempo, musicxml: ['<words>a tempo</words>'], homr: {liebharc: [dynamic_atempo], eerovil: []}, text: [a tempo], patterns: [], notes: 'liebharc reads it as a dynamic modifier (articulation branch).', lyrics_drop: false}
+  - {palette: Tempo, name: Tempo primo, kind: tempo, musicxml: ['<words>Tempo primo</words>'], homr: {liebharc: [], eerovil: []}, text: [Tempo primo, Tempo I], patterns: [], notes: '', lyrics_drop: false}
+
+  - {palette: Text, name: Staff text, kind: text, musicxml: ['<words>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Text, name: 'Staff text: who sings', kind: who sings, musicxml: ['<words>'], homr: {liebharc: [], eerovil: []}, text: [opt.], patterns: [{regex: '(S|A|T|B)(,\s*(S|A|T|B|Assembly))*', examples: ['S, A, Assembly', 'T, B']}], notes: 'Seen on "My Soul Waits for God": "S, A, Assembly", "T, B", "Verses (Solo or Section)".', lyrics_drop: true}
+  - {palette: Text, name: System text, kind: text, musicxml: ['<words>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Text, name: Expression text, kind: text, musicxml: ['<words>'], homr: {liebharc: [dynamic_dolce, dynamic_espress, dynamic_leggiero, dynamic_piu, dynamic_poco, dynamic_pocopiu, dynamic_sempre, dynamic_subito], eerovil: []}, text: [dolce, espress., leggiero, più, poco, poco più, sempre, subito], patterns: [], notes: 'liebharc reads these as dynamic modifiers (articulation branch).', lyrics_drop: false}
+  - {palette: Text, name: Rehearsal mark, kind: rehearsal marks, musicxml: ['<rehearsal>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [{regex: '[A-Z]', examples: ['A', 'B']}], notes: 'Section labels ("Refrain", "Verses") are printed as text too.', lyrics_drop: false}
+  - {palette: Text, name: Instrument change, kind: text, musicxml: ['<words>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Text, name: Measure number, kind: text, musicxml: [], homr: {liebharc: [], eerovil: []}, text: [], patterns: [{regex: '\d{1,3}', examples: ['5', '12']}], notes: 'A printed bar number is a label on a bar, never its key; it is checked against the roadmap''s count, and a disagreement goes to the director.', lyrics_drop: false}
+  - {palette: Text, name: Lyrics, kind: lyrics, musicxml: ['<lyric number="1">', '<syllabic>', '<extend/>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [{regex: '\d+\.', examples: ['1.', '3.']}], notes: 'The pattern is the verse number at the start of a line. `_` on its own holds the word before it over a note. A hyphen between a word ending one passage and the next ("God.-In") joins them into one word. MuseScore does not reload the cleaned score after a lyric import; reopen it without saving.', lyrics_drop: false}
+
+  - {palette: Brackets, name: Bracket, kind: brackets, musicxml: ['<group-symbol>bracket</group-symbol>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: 'From geometry, not tokens: the fork joins by brace and bracket.', lyrics_drop: false}
+  - {palette: Brackets, name: Brace, kind: brackets, musicxml: ['<group-symbol>brace</group-symbol>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: 'From geometry, not tokens: liebharc''s grand staff (the piano pair), the fork''s brace join.', lyrics_drop: false}
+  - {palette: Brackets, name: Square, kind: brackets, musicxml: ['<group-symbol>square</group-symbol>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Brackets, name: Line, kind: brackets, musicxml: ['<group-symbol>line</group-symbol>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: '', lyrics_drop: false}
+
+  - {palette: Layout, name: Line break, kind: layout, musicxml: ['<print new-system="yes"/>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: 'From geometry: the systems per page.', lyrics_drop: false}
+  - {palette: Layout, name: Page break, kind: layout, musicxml: ['<print new-page="yes"/>'], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: 'From geometry: the pages.', lyrics_drop: false}
+  - {palette: Layout, name: Section break, kind: layout, musicxml: [], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: '', lyrics_drop: false}
+  - {palette: Layout, name: Keep measures on the same system, kind: layout, musicxml: [], homr: {liebharc: [], eerovil: []}, text: [], patterns: [], notes: '', lyrics_drop: false}
+
+exports:
+  liebharc:
+    record: page_geometry_liebharc.json
+    page: [page, width, height, staves, pairs, systems]
+    staff: [number, top, bottom, left, right, gap_below]
+    pair: [upper, lower, label, probabilities]
+    system: [staves, grand_staves, certain]
+    marks: [dynamics, repeats, voltas]
+  choir_tool:
+    shape: SystemBounds
+    fields: [index, page, top, bottom, measure_start, measure_end]
+    record: choir_windows.json
+    window: [system, page, top, bottom, keeps, cuts, certain]

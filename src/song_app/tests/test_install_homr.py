@@ -8,6 +8,7 @@ has to get right is where homr comes from and how the one install is labelled.
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -30,6 +31,18 @@ fi
 """
 
 
+def _isolated_script(tmp_path: Path) -> str:
+    """A copy of scripts/ with no .env beside it, so an install cannot reach a real venv.
+
+    With HOMR_VENV and HOMR_BIN unset, the script reads HOMR_BIN from the .env next to
+    its own folder. Run from the checkout, that is the host's real homr, and the fake
+    uv below would overwrite it.
+    """
+    scripts = tmp_path / "repo" / "scripts"
+    shutil.copytree("scripts", scripts)
+    return str(scripts / "install-homr.sh")
+
+
 @pytest.fixture()
 def install(tmp_path: Path):
     """Run the installer against a fake uv, and hand back what it did."""
@@ -39,6 +52,7 @@ def install(tmp_path: Path):
     fake_uv.write_text(FAKE_UV, encoding="utf-8")
     fake_uv.chmod(0o755)
     uv_log, homr_log = tmp_path / "uv.log", tmp_path / "homr.log"
+    script = _isolated_script(tmp_path)
 
     def run(**overrides: str | None) -> tuple[list[str], list[str]]:
         env = os.environ.copy()
@@ -55,7 +69,7 @@ def install(tmp_path: Path):
         for key, value in overrides.items():
             if value is not None:
                 env[key] = value
-        subprocess.run(["scripts/install-homr.sh"], check=True, env=env, text=True)
+        subprocess.run([script], check=True, env=env, text=True)
         return (uv_log.read_text(encoding="utf-8").splitlines(),
                 homr_log.read_text(encoding="utf-8").splitlines())
 
@@ -122,7 +136,7 @@ def test_a_host_without_uv_gets_one(tmp_path: Path) -> None:
         "CURL_LOG": str(tmp_path / "curl.log"),
         "FAKE_UV_SOURCE": str(uv_source),
     }
-    out = subprocess.run(["scripts/install-homr.sh"], check=True, env=env, text=True,
+    out = subprocess.run([_isolated_script(tmp_path)], check=True, env=env, text=True,
                          capture_output=True).stdout
 
     assert "uv not found" in out

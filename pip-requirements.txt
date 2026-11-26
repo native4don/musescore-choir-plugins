@@ -15,6 +15,10 @@ verovio
 mido
 # The page crops and the quick system finder.
 numpy
+# The notation vocabulary (src/song_app/notation_vocabulary.yaml).
+pyyaml
+# Reading the page text (src/song_app/page_text.py): PaddleOCR's models on onnxruntime.
+rapidocr
 # Not pip: the printed-system crops (src/song_app/pdf_systems.py) shell out to
 # poppler's pdftoppm and pdfinfo.  macOS: brew install poppler
 # Without them the Systems tab and the lyric editor's score crops are unavailable
