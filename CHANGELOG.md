@@ -7,6 +7,29 @@ developers are listed under *Behind the scenes*.
 
 ## Unreleased
 
+- **Publish**: a score whose style joins runs of empty bars into one multi-bar rest
+  (some scans carry it) publishes again. The published copy shows every bar on its own,
+  so the bar count no longer fails with "MuseScore counts 71 bars and the score 77". (#525)
+- **Publish**: publishing a song again no longer deletes its previous version from the
+  site's storage. The site's own hourly cleanup decides, so the previous version stays
+  as a fallback, and a version a concert recording was lined up with is never lost. (#523)
+- **Clean**: a MuseScore file whose clef is set only on the part, not in the first
+  bar, is read with that clef. Tenors in an octave-down treble clef no longer come out
+  an octave too low, and a bass clef set that way is no longer taken for a tenor. (#521)
+- **Publish**: the published score shows reminder accidentals. The first note of a
+  note name in a bar gets a sign when that name, in any octave on the same staff, had
+  another accidental the last bar it was sung in (G natural, then the key's G sharp
+  shows a sharp). Only signs are added; pitches and the MIDI stay the same. A song
+  already on the site gets them when it is published again. (#519)
+- **Fixes**: two wrong note fixes that had overruled a right scan are taken out,
+  Laulu reiän tarpeesta T2 bar 35 and De profundis T2 bar 54; both are sung and
+  published again. The guide says to read a bar at 600 dpi before a fix writes a note
+  the scan never read. Behind the scenes: `scripts/pitch_only_bar_fixes.py` lists the
+  pitch-only `bar` fixes and `scripts/bar_fix_signals.py` marks the suspect ones. (#517)
+- **Fixes**: `fixes.json` can write the coda, segno and D.C./D.S. signs a scan cannot
+  read: `marker` (segno, coda, To Coda, Fine) and `jump` (D.C. or D.S., al Fine or al
+  Coda, optionally playing the repeats again). A song whose repeats cannot be written as
+  repeat signs, such as a repeat inside a repeat, then plays in its printed order. (#515)
 - **Publish**: *Sing and publish* sings the parts and publishes the sung song to the
   chosen choir from the app, with progress and a Stop button; under *Pronunciation*,
   *▶ Try* sings a word's bar, or any part over any bars, and plays it in the page. A
