@@ -393,6 +393,9 @@ let logBox = null;
 async function renderWorkspace(slug) {
   if (ws) { ws.close(); ws = null; }
   for (const k of Object.keys(publishChoice)) delete publishChoice[k];  // a fresh visit
+  for (const k of Object.keys(publishSaveNote)) delete publishSaveNote[k];
+  for (const k of Object.keys(publishUnsaved)) delete publishUnsaved[k];
+  for (const k of Object.keys(publishStatus)) delete publishStatus[k];
   const song = await getJSON(`/api/songs/${encodeURIComponent(slug)}`);
   crumb.textContent = "› " + song.name;
   let view = song.stage; // which panel is shown
@@ -3103,7 +3106,8 @@ function panelReview(panel, song, P, refresh, actions) {
 const CREDITS = [["composer", "Composer"], ["lyricist", "Lyricist"], ["arranger", "Arranger"]];
 
 function panelPublish(panel, song, P, refresh, actions) {
-  const pub = song.publish || {};
+  const unsaved = publishUnsaved[P] || {};
+  const pub = { ...(song.publish || {}), ...unsaved };
   const summary = song.verification_summary || {};
   const parts = summary.expected_parts || [];
   const approvedAgainst = song.review?.approved_against;
@@ -3122,9 +3126,17 @@ function panelPublish(panel, song, P, refresh, actions) {
       approved ? "" : el("button", { onclick: () => actions.selectStage("review") }, "Back to Review")));
 
   const saveNote = el("span", { className: "hint save-note", "data-save-note": "" }, "");
+  // A "state" message rebuilds the panel; what the note said is put back, until
+  // typing, Publish or Sing and publish let it go.
+  const keptNote = publishSaveNote[P];
+  if (keptNote) { saveNote.className = keptNote.className; saveNote.textContent = keptNote.text; }
+  else if (publishUnsaved[P]) saveNote.textContent = "Unsaved changes";
+  const keepNote = () => { publishSaveNote[P] = { className: saveNote.className, text: saveNote.textContent }; };
   const changed = () => {
+    delete publishSaveNote[P];
     saveNote.className = "hint save-note";
     saveNote.textContent = "Unsaved changes";
+    publishUnsaved[P] = settings();
   };
 
   // The opening tempo, only for a score that carries none of its own.
@@ -3231,7 +3243,7 @@ function panelPublish(panel, song, P, refresh, actions) {
   // go into the published score, its MIDI and the site, and survive a re-clean.
   const publishParts = song.publish_parts || { names: [] };
   const partNames = publishParts.names.map((name, i) => {
-    const input = el("input", { type: "text", value: name, maxLength: 40,
+    const input = el("input", { type: "text", value: unsaved.part_names?.[i] ?? name, maxLength: 40,
       placeholder: `Part ${i + 1}`, "data-part-name": String(i), style: "width:96px" });
     input.addEventListener("input", changed);
     return input;
@@ -3242,8 +3254,12 @@ function panelPublish(panel, song, P, refresh, actions) {
   // changed here, or emptied to give every part a staff of its own.
   const shared = song.publish_staff_groups || { shown: false };
   const groupsText = (groups) => (groups || []).map((g) => g.join("+")).join(", ");
-  let sharedAuto = !shared.saved;
-  const sharedInput = el("input", { type: "text", value: groupsText(shared.groups),
+  // A kept text is a pairing set by hand; a kept null is the automatic one.
+  const keptGroups = "staff_groups" in unsaved ? unsaved.staff_groups : undefined;
+  if (keptGroups === null && shared.saved) shared.groups = shared.proposal;
+  let sharedAuto = keptGroups === undefined ? !shared.saved : keptGroups === null;
+  const sharedInput = el("input", { type: "text",
+    value: typeof keptGroups === "string" ? keptGroups : groupsText(shared.groups),
     placeholder: "none: every part on its own staff", "data-staff-groups": "",
     style: "width:100%" });
   const sharedNote = el("span", { className: "hint staff-groups-note" });
@@ -3346,10 +3362,13 @@ function panelPublish(panel, song, P, refresh, actions) {
       Object.assign(song, await postJSON(`${P}/publish-settings`, settings()));
       saveNote.className = "hint save-note";
       saveNote.textContent = "Saved";
+      delete publishUnsaved[P];
+      keepNote();
     } catch (e) {
       // Said beside the button that was pressed: the log is below the fold.
       saveNote.className = "hint save-note err";
       saveNote.textContent = e.message;
+      keepNote();
     }
   } }, "Save settings");
 
@@ -3599,6 +3618,17 @@ const normPart = (name) => name.toLowerCase().replace(/\s+/g, "");
 // renderWorkspace empties it, so a song opened again shows its saved choir.
 const publishChoice = {};
 
+// The note beside Save settings, per song, for the same reason: a "Saved" or a
+// refusal has to outlive the panel being drawn again.
+const publishSaveNote = {};
+
+// What was typed on the Publish panel and not yet saved, per song, as settings()
+// sends it: a rebuild draws the inputs from this, not from the last save.
+const publishUnsaved = {};
+
+// Why the site refused a Publish, per song, so the reason outlives a redraw too.
+const publishStatus = {};
+
 function publishSection(P, song, refresh, settings, saveNote) {
   const pub = song.publish || {};
   // One record per choir (#384); a song published before that kept one, as `site`.
@@ -3611,7 +3641,7 @@ function publishSection(P, song, refresh, settings, saveNote) {
   const choirName = (c) => names[c] ? `${names[c]} (${c})` : c;
   const choir = el("select", { className: "publish-choir" },
     el("option", { value: "" }, "— choir —"));
-  choir.addEventListener("change", () => { publishChoice[P] = choir.value; showSung(); });
+  choir.addEventListener("change", () => { publishChoice[P] = choir.value; delete publishStatus[P]; showSung(); });
   const choirNote = el("p", { className: "hint publish-choirs" });
   if (song.publish_configured) {
     getJSON("/api/choirs").then((reply) => {
@@ -3682,6 +3712,9 @@ function publishSection(P, song, refresh, settings, saveNote) {
   } else {
     status.textContent = "Not published yet.";
   }
+  // A refusal is put back until the choir changes or a publish goes through.
+  const keptStatus = publishStatus[P];
+  if (keptStatus) { status.className = keptStatus.className; status.textContent = keptStatus.text; }
   const go = async (to, pianoOnly) => {
     btn.disabled = true;
     sungNote.hidden = true;
@@ -3692,6 +3725,9 @@ function publishSection(P, song, refresh, settings, saveNote) {
       if (pianoOnly) body.piano_only = true;
       await postJSON(`${P}/publish`, body);
       saveNote.textContent = "";
+      delete publishSaveNote[P];
+      delete publishUnsaved[P];
+      delete publishStatus[P];
       refresh();
     } catch (e) {
       status.className = "hint publish-status err";
@@ -3701,6 +3737,7 @@ function publishSection(P, song, refresh, settings, saveNote) {
         offerPianoOnly(e.detail);
       } else {
         status.textContent = e.message;
+        publishStatus[P] = { className: status.className, text: status.textContent };
       }
     }
   };
@@ -3720,6 +3757,8 @@ function publishSection(P, song, refresh, settings, saveNote) {
       try {
         await postJSON(`${P}/publish-settings`, settings());   // the run reads the saved settings
         saveNote.textContent = "";
+        delete publishSaveNote[P];
+        delete publishUnsaved[P];
         showRun(await postJSON(`${P}/sing`, { choir: choir.value }));
       } catch (e) {
         singStatus.hidden = false; singStatus.className = "hint sing-status err"; singStatus.textContent = e.message;
