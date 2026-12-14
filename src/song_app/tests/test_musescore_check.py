@@ -175,7 +175,10 @@ def test_musescore_names_the_bar_it_refuses_and_accepts_it_once_reset(tmp_path, 
 
     found = pipeline.musescore_check(str(score))
     assert [(f["measure"], f["staff"]) for f in found] == [(2, 1)]
-    # MuseScore 3 says "incomplete", MuseScore 4 "Voice too long"; both give the length found.
+    # MuseScore 3 answers in its .mlog; for MuseScore 4 the app's own rule answers (#481).
+    # Both give the length found.
+    wording = "Voice too long" if pipeline.checker() == "MuseScore 4" else "incomplete"
+    assert wording in found[0]["message"]
     assert "5/4" in found[0]["message"]
 
     outcome = pipeline.check_opens_in_musescore(str(score), str(tmp_path))
