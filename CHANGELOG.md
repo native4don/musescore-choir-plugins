@@ -7,6 +7,41 @@ developers are listed under *Behind the scenes*.
 
 ## Unreleased
 
+- **Publish**: `add_verses.py` keeps a song's shared staves when the site's record of its parts does not say which
+  staff each part is on: it takes them from the song's own settings, as the first publish did, and compares the notes
+  part by part rightly. (#543)
+- **Fixes**: a `timesig` fix may give `len`, so a last bar printed shorter or longer than its meter keeps its length
+  under the printed signature (a 3/2 bar five quarters long that completes the pickup). (#539)
+- **Recordings**: `fine.py` no longer slides a bar line inside a chord that carries over it (a tied or repeated chord):
+  the chord before the line keeps its printed length and tempo, and any wait goes after the line. (#545)
+- **Recordings**: `align.py --sung-to` takes a singing end up to one 0.1 s frame past the cut as the cut's end, so
+  `add_verses.py --new-bars` lines up a recording whose old line-up recorded such an end (#540).
+- **Fixes**: a `writeout` entry in a song's `fixes.json` copies a span of bars in as a pass of its own, for a later
+  verse the page prints with its own rhythm or notes; later fixes give the copy the page's notes, and a re-clean
+  rebuilds it. (#536)
+- **Recordings**: `fine.py` trusts a heard note start more right after the choir breathes or pauses, so a bar line
+  lands where the choir comes back in rather than a little after it. (#538)
+- **Recordings**: `find.py` adds a bar it thinks the choir sang between two others only where the choir really sings
+  its notes there. A bar the choir skipped, such as an unsung intro bar, is now left out of the song's bars and its sung order. (#535)
+- **Publish**: `add_verses.py <slug> --new-bars` publishes a song whose verse is written out as bars of its own:
+  it lines every concert recording up again against the new score, asks you to listen where it is unsure, and
+  switches the song only when every recording is lined up. `align.py --published-cut` lines up a published cut as it is. (#532)
+- **Publish**: `add_verses.py <slug>` gives a song on the site its missing verses: it checks that the bars
+  and tempo are as on the site (other notes for a later verse are asked about first), sings the song again and moves it, on every list, with its concert
+  recordings. `--dry-run` shows what would change and `--back` undoes it. Publish now warns when a
+  verse is written but never played. (#530)
+- **Singing**: a voice with one line of words in a bar sings it every time through, also when that line
+  is stored as verse 2, as a second voice's words are in some older songs. They used to be left silent. (#530)
+- **Recordings**: new command-line tools find the songs and bars in a choir's recording, one song or a whole
+  concert, so the site can show the score along with it. `src/recordings/find.py` finds them with a model
+  trained on a male choir's concerts (`choir.pth`, based on Spotify's basic-pitch), and `align.py`, moved here from
+  stemmanauhat-cf, makes the bar times exact. See [docs/recording-to-score.md](docs/recording-to-score.md). (#528)
+- **Recordings**: the bars follow the choir more closely. `find.py` listens to each song again and places every chord, so the
+  score waits when the choir holds a chord or stops; on other choirs' recordings 90-98 % of the bars are within 0.3 seconds,
+  where `align.py`'s own times had 78-82 %. Every cut is also brought to the same loudness (-20 LUFS). (#529)
+- **Recordings**: the last bars stay where the singing stops when a shout or applause follows the last chord at once; they used
+  to be held seconds late. Short chords that repeat notes still sounding are placed by where they start. On other choirs'
+  recordings this costs about one point within 0.3 seconds in takes with orchestra (RUBATO 90.3 → 89.1 %). (#533)
 - **Publish**: a score whose style joins runs of empty bars into one multi-bar rest
   (some scans carry it) publishes again. The published copy shows every bar on its own,
   so the bar count no longer fails with "MuseScore counts 71 bars and the score 77". (#525)

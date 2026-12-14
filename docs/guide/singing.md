@@ -16,6 +16,19 @@ The flow is `docs/pdf-to-practice-track.md`. What is particular to this host:
   starts one from the app instead: Publish panel, *Sing and publish*.
   Give it the desktop's `DISPLAY` and `XAUTHORITY` (`systemctl --user show-environment`):
   MuseScore needs a screen even to export.
+- AgentDeck's speech service (`agentdeck-speech.service`) keeps its models on the same card, and a
+  singer can then run out of memory ("CUDA failure 2: out of memory"; 3.6 of 6 GB, 2026-12-10).
+  Stopping it while you sing is fine (Eero), but always start it again, also when the run fails:
+
+      (trap 'systemctl --user start agentdeck-speech.service' EXIT
+       systemctl --user stop agentdeck-speech.service
+       .venv/bin/python sing_song.py <slug> --resume)
+
+  Afterwards check `systemctl --user is-active agentdeck-speech.service`: a run killed hard (the
+  background command's time limit) can leave it stopped; then run the `start` line by hand.
+  Leave `agentdeck-speech.socket` alone: voice use then starts the service again by itself. If that
+  happens mid-run and the card fills up, run it again; `--resume` keeps the lines already sung.
+  Stop nothing else of AgentDeck's. `--cpu` also works (about 5 minutes for a 90 s song in four parts).
 - Every live Finnish song has AI-sung parts (eeron-omat-taskit#36): a new song is done when it
   is published **and** sung. Publish only when the errand asks, to the choir it names: `jm` is
   the men's choir, `naiskuoro` the women's, `joy`, `joy-alumnit` and `yl` mixed, `laurille`
@@ -129,3 +142,19 @@ terms forbid re-hosting them, so `UFR_DIR` in `.env` points at a downloaded pack
 and a folder per voice); `scripts/install-singer.sh <the zip>` runs `src/sing_song/ufr_pack.py`,
 which copies the files `sing_ufr.py` reads into `core/`, `dsdur/` and `tiger/` and sets `UFR_DIR`.
 The singer is not deterministic: two runs are two takes.
+
+### Missing verses (`src/sing_song/add_verses.py`, #530)
+
+The way to use it is step 8 of `docs/pdf-to-practice-track.md`. What holds it together:
+
+- It works on a copy in a temporary folder of its own (outside the run's folder
+  `~/.local/state/musescore-choir-plugins/sing/<slug>/verses/`, removed when the run ends, so no file
+  in that folder is taken for its own by name), takes the song's run lock, and builds and sings through
+  `main.py`'s own functions (`bundle_from`, `sing_bundle`, `made_bundle`).
+- The switch is one D1 batch (`src/song_app/switch.py`). It is written down first, under the song's
+  progress folder (`switches/`) and in R2 under `switches/<version's prefix>`, which the site never serves, so the next run can tell
+  whether a switch went through when its answer was lost. Nothing is ever sent twice.
+- A publish and a switch cannot undo each other: each names the versions it read, and the later one
+  is refused if they changed (`publish.SAME_LISTS`, `switch.GUARD`).
+- `--back` copies the earlier version's files into a fresh folder, as the site's cleanup may remove
+  the old one, and moves the recordings there.

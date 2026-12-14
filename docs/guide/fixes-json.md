@@ -1,6 +1,6 @@
 # The prototyping fixture and `fixes.json`
 
-Part of this repository's agent guide; the index is [CLAUDE.md](../../CLAUDE.md). Moved out of it word for word (#513). Every kind of recorded fix (`undot`, `slur`, `bar`, `delbar`, `timesig` and the rest), what `GET /bar` returns, and the Virta venhettä vie fixture.
+Part of this repository's agent guide; the index is [CLAUDE.md](../../CLAUDE.md). Moved out of it word for word (#513). Every kind of recorded fix (`undot`, `slur`, `bar`, `delbar`, `writeout`, `timesig` and the rest), what `GET /bar` returns, and the Virta venhettä vie fixture.
 
 ### The prototyping fixture
 
@@ -124,6 +124,35 @@ across that barline is lengthened, a volta ending on it keeps its length, a tie 
 it refuses, and the metaTags move as for `delbar`. Both count in file order, and the
 Fix panel maps bars through both (`score_fixes.bar_moves`) — homr's offers, picks, and the slur answers it matches by bar-numbered id (`problems._slur_decisions`).
 
+`writeout` (#536, `first`, `last`, `measure`, `from`, `first_from`, optional `verse`) writes
+a pass of the music out as bars of its own, for a later verse the page prints with its own
+rhythm or notes in bars the verses otherwise share (Jouluriemua's second verse has even
+eighths where the first is dotted). Bars `first`-`last` are copied on every staff in after
+bar `measure` (at or after `last`), and the `bar` and other note fixes later in the file give
+the copy the page's notes. `from` is what bar `measure` reads now and `first_from` what bar
+`first` reads, each as for `insbar`; both are required. The copy plays once: its repeat signs,
+D.C./D.S. jumps, coda and segno markers and rehearsal marks stay with the original bars. A
+slur or tie with a half outside the copied bars loses that half in the copy. The copy starts
+in the clef, key, meter and tempo its first bar is in and the bar after it gets back the ones
+it was in, a signature going in where they differ and one already in force coming out. A
+staff that writes none at the start is in C, 4/4 and its part's clef (else treble); a tempo
+nobody wrote is the song's setting, so a copy across a tempo change from it refuses. With
+`verse` (1-based) that line of words moves from the original bars to the copy, as its first
+line, and later lines in the copied bars move up one (a line number is the pass a bar is
+sung on, so bars outside the copy keep theirs); a `verse` with no words there refuses. Without
+it the copy has no words, for the lyric editor or import to fill. A volta in or into the copied
+bars refuses (an ending is a pass of its own: write out the bars before it and leave the
+ending), and so does any slur, tie or volta across the barline the copy goes in at (take a slur
+off with `unslur` first, or write out elsewhere); a volta ending on bar `measure` still ends there. Line and page
+breaks stay with the original bars, except one on bar `measure`: it moves to the copy's last
+bar, which joins that bar's system (as an `insbar` bar does), and the previews cut there too. It counts in file order
+like `insbar`, as that many bars put in after `measure` (`bar_moves`), and the copied bars
+join bar `measure`'s printed system in the lyric map. Take a repeat that the written-out pass
+replaces off with `unrepeat` (or a jump the original no longer plays), as the page says.
+
+    {"kind": "writeout", "first": 2, "last": 21, "measure": 21, "from": [[...], ...],
+     "first_from": [[...], ...], "why": "verse 2 prints its own rhythm in bars 3 and 6"}
+
 `dropnote` and `addnote` (#358, `index`, `pitch`, `from`) take one note off a chord or
 put one on, and leave its length, words and other notes alone. Pages print an optional
 note in brackets — a low octave, a divisi — and homr reads it as a real chord note, so
@@ -163,6 +192,11 @@ removal where the meter in force is that length). A change of length is allowed 
 every bar the signature governs, up to the next one, already has the new length on every
 staff (a `len` override), and those overrides then come off (#480: homr put a 1/1 over a
 bar three quarters long); otherwise it refuses naming the first bar that does not fit.
+An optional `len` (#539) keeps the bars it governs at that length under the new signature, as a
+`len` override, for a bar printed shorter or longer than its meter: Kymmenen virran maa prints 3/2
+over a last bar five quarters long that completes the pickup, and homr wrote it 20/16, which
+publishes another meter and holds the fermata a sixteenth instead of a half
+(`"from": "20/16", "to": "3/2", "len": "5/4"`). Every governed bar must already be that long.
 Bar 1's signature may be replaced, never removed. It counts bars in file order like
 `delbar`.
 
