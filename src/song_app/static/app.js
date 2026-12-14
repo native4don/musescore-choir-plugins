@@ -396,6 +396,7 @@ async function renderWorkspace(slug) {
   for (const k of Object.keys(publishSaveNote)) delete publishSaveNote[k];
   for (const k of Object.keys(publishUnsaved)) delete publishUnsaved[k];
   for (const k of Object.keys(publishStatus)) delete publishStatus[k];
+  for (const k of Object.keys(slurKept)) delete slurKept[k];
   const song = await getJSON(`/api/songs/${encodeURIComponent(slug)}`);
   crumb.textContent = "› " + song.name;
   let view = song.stage; // which panel is shown
@@ -2508,6 +2509,10 @@ function scoreFileTransfer(song, P, refresh) {
 
 const sendFile = (file) => { const body = new FormData(); body.append("file", file); return body; };
 
+// What the slur card had picked, per song, so a rebuild of the Fix panel (a saved
+// score sends "state") shows the same bar, notes and reason until a slur is recorded.
+const slurKept = {};
+
 // Recording a missing slur. The judgement is a person's — nothing upstream will guess
 // a slur back, because it joins different pitches and cannot be pitch-checked — so all
 // this does is put that judgement into fixes.json, where a re-clean replays it. The
@@ -2623,13 +2628,23 @@ function slurRecorder(panel, song, P, refresh) {
     const first = data.notes.findIndex((n, i) => i < data.notes.length - 1 && !n.starts_slur);
     from.value = String(first < 0 ? 0 : first);
     to.value = String(Math.min(+from.value + 1, data.notes.length - 1));
+    const kept = slurKept[P];
+    if (kept && kept.from != null && kept.bar === asked) { from.value = kept.from; to.value = kept.to; }
     describe();
     showCrop(+measure.value);
   };
 
-  part.onchange = loadBar;
-  measure.onchange = loadBar;
-  from.onchange = to.onchange = describe;
+  // A new part or bar has other notes, so only the bar is kept until notes are picked.
+  const keep = (picks) => {
+    slurKept[P] = { bar: `${part.value}:${measure.value}`, why: why.value,
+      from: picks ? from.value : null, to: picks ? to.value : null };
+  };
+  // Leaving the bar box fires `change` again for the bar already shown; that keeps the picks.
+  const barChanged = () => { keep(`${part.value}:${measure.value}` === shown); loadBar(); };
+  part.onchange = barChanged;
+  measure.onchange = barChanged;
+  from.onchange = to.onchange = () => { describe(); keep(true); };
+  why.addEventListener("input", () => keep(slurKept[P]?.from != null));
 
   save.onclick = async () => {
     if (song.lyrics?.json && !confirm(
@@ -2643,6 +2658,7 @@ function slurRecorder(panel, song, P, refresh) {
         index: +from.value, span: +to.value - +from.value, why: why.value,
       });
       Object.assign(song, fresh);
+      delete slurKept[P];
       appendLog("Slur recorded in fixes.json and applied to the cleaned score.");
       refresh();
     } catch (e) {
@@ -2659,6 +2675,13 @@ function slurRecorder(panel, song, P, refresh) {
     part.replaceChildren(...data.parts.map((p) =>
       el("option", { value: String(p.staff) }, p.name)));
     measure.max = data.measures || 1;
+    const kept = slurKept[P];
+    if (kept) {
+      const [keptPart, keptBar] = kept.bar.split(":");
+      if ([...part.options].some((o) => o.value === keptPart)) part.value = keptPart;
+      measure.value = keptBar;
+      why.value = kept.why || "";
+    }
     return loadBar();
   }).catch((e) => notes.replaceChildren(el("span", { className: "hint" }, String(e.message || e))));
 }
@@ -2979,8 +3002,10 @@ async function lyricsManual(panel, song, P, refresh) {
     let found = staves[S.n];
     if (s.crop != null && !S.landed && !found) {
       body.replaceChildren(busyNote("Finding the staves…", "busynote small"));
-      try { found = staves[S.n] = await getJSON(`${P}/lyric-staves/${S.n}`); }
-      catch { found = staves[S.n] = { rows: [], printed: null }; }
+      try { found = await getJSON(`${P}/lyric-staves/${S.n}`); }
+      catch { found = { rows: [], printed: null, error: true }; }
+      // A failed lookup is not kept, so the next drawing of this system asks again.
+      if (!found.error) staves[S.n] = found;
       if (ticket !== drawn) return;
     }
     // Under a staff only when every box has its staff in the picture: a box never

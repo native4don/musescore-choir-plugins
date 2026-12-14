@@ -1490,13 +1490,21 @@ def _found_staves(song_dir: str, pdf_path: str, crop: int) -> Tuple[List[Dict], 
                "cut": 0.0 if i == 0 else _cut_above(ink, found[i - 1], (t, b, s)) / height}
               for i, (t, b, s) in enumerate(found)]
     aspect = width / height
-    saved[str(crop)] = {"crop": stamp, "version": LYRIC_STAFF_VERSION,
-                        "staves": staves, "aspect": aspect}
-    os.makedirs(os.path.dirname(store), exist_ok=True)
-    tmp = store + f".{os.getpid()}.tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(saved, f)
-    os.replace(tmp, store)
+    # The app answers on several threads: read the store again under the lock so another
+    # system saved meanwhile is kept, and name the temporary file by thread as well.
+    with _LYRIC_STAVES_LOCK:
+        try:
+            with open(store, "r", encoding="utf-8") as f:
+                saved = json.load(f)
+        except (OSError, ValueError):
+            saved = {}
+        saved[str(crop)] = {"crop": stamp, "version": LYRIC_STAFF_VERSION,
+                            "staves": staves, "aspect": aspect}
+        os.makedirs(os.path.dirname(store), exist_ok=True)
+        tmp = store + f".{os.getpid()}.{threading.get_ident()}.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(saved, f)
+        os.replace(tmp, store)
     return staves, aspect
 
 
@@ -1532,6 +1540,7 @@ def lyric_staves(song_dir: str, pdf_path: str, mscx_path: str, system_index: int
 
 
 _LANDED_LOCK = threading.Lock()
+_LYRIC_STAVES_LOCK = threading.Lock()  # one save of lyric-staves.json at a time
 
 
 def landed_system_svg(song_dir: str, mscx_path: str, start: int, end: int) -> str:
